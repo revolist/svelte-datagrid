@@ -68,6 +68,7 @@ export const updateColumnSorting = (...args) => __ref.updateColumnSorting(...arg
 export const clearSorting = (...args) => __ref.clearSorting(...args);
 export const getColumns = (...args) => __ref.getColumns(...args);
 export const clearFocus = (...args) => __ref.clearFocus(...args);
+export const isGridReady = (...args) => __ref.isGridReady(...args);
 export const getPlugins = (...args) => __ref.getPlugins(...args);
 export const getFocused = (...args) => __ref.getFocused(...args);
 export const getContentSize = (...args) => __ref.getContentSize(...args);

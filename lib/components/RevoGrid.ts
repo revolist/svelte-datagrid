@@ -437,6 +437,7 @@ export default function RevoGrid($$anchor, $$props) {
 	const clearSorting = (...args) => $.get(__ref).clearSorting(...args);
 	const getColumns = (...args) => $.get(__ref).getColumns(...args);
 	const clearFocus = (...args) => $.get(__ref).clearFocus(...args);
+	const isGridReady = (...args) => $.get(__ref).isGridReady(...args);
 	const getPlugins = (...args) => $.get(__ref).getPlugins(...args);
 	const getFocused = (...args) => $.get(__ref).getFocused(...args);
 	const getContentSize = (...args) => $.get(__ref).getContentSize(...args);
@@ -547,6 +548,7 @@ export default function RevoGrid($$anchor, $$props) {
 		clearSorting,
 		getColumns,
 		clearFocus,
+		isGridReady,
 		getPlugins,
 		getFocused,
 		getContentSize,
@@ -653,6 +655,7 @@ export default function RevoGrid($$anchor, $$props) {
 	$.bind_prop($$props, 'clearSorting', clearSorting);
 	$.bind_prop($$props, 'getColumns', getColumns);
 	$.bind_prop($$props, 'clearFocus', clearFocus);
+	$.bind_prop($$props, 'isGridReady', isGridReady);
 	$.bind_prop($$props, 'getPlugins', getPlugins);
 	$.bind_prop($$props, 'getFocused', getFocused);
 	$.bind_prop($$props, 'getContentSize', getContentSize);
