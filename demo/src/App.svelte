@@ -62,7 +62,10 @@
       size: 180,
     };
 
-    const headers = Array.from({ length: dataColsNumber }, (_, index) => columns[index]);
+    const headers = Array.from(
+      { length: dataColsNumber },
+      (_, index) => columns[index],
+    );
     headers.push(columns.operation);
     return { source: result, headers };
   }
