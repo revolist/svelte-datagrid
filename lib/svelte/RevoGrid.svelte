@@ -70,6 +70,7 @@ export const getColumns = (...args) => __ref.getColumns(...args);
 export const clearFocus = (...args) => __ref.clearFocus(...args);
 export const isGridReady = (...args) => __ref.isGridReady(...args);
 export const getPlugins = (...args) => __ref.getPlugins(...args);
+export const getPlugin = (...args) => __ref.getPlugin(...args);
 export const getFocused = (...args) => __ref.getFocused(...args);
 export const getContentSize = (...args) => __ref.getContentSize(...args);
 export const getSelectedRange = (...args) => __ref.getSelectedRange(...args);
