@@ -5,8 +5,17 @@ import type {
   HyperFunc,
   VNode,
 } from '@revolist/revogrid';
-import { flushSync, getAllContexts, mount, unmount, type Component } from 'svelte';
-import { createReactiveProps, type ReactiveProps } from './reactive-props.svelte';
+import {
+  flushSync,
+  getAllContexts,
+  mount,
+  unmount,
+  type Component,
+} from 'svelte';
+import {
+  createReactiveProps,
+  type ReactiveProps,
+} from './reactive-props.svelte';
 
 export type SvelteCellProps = CellTemplateProp & {
   addition?: any;
@@ -82,20 +91,24 @@ export function SvelteTemplateConstructor<T extends Record<string, any>>(
 /**
  * Render a Svelte component in a RevoGrid column cell template.
  */
-export const Template = <TProps extends Record<string, any> = SvelteCellProps, C = CellTemplateProp | ColumnDataSchemaModel | ColumnTemplateProp>(
+export const Template = <
+  TProps extends Record<string, any> = SvelteCellProps,
+  C = CellTemplateProp | ColumnDataSchemaModel | ColumnTemplateProp,
+>(
   SvelteComponent: Component<TProps>,
   customProps?: Partial<TProps>,
-  options?: { props?: (context: C) => Record<string, any>; key?: (context: C) => string | number },
+  options?: {
+    props?: (context: C) => Record<string, any>;
+    key?: (context: C) => string | number;
+  },
   context = getCurrentContext(),
 ) => {
-
-  return (
-    h: HyperFunc<VNode>,
-    p: C,
-    addition?: any,
-  ) => {
-    const props = (options?.props ? options.props(p) : { ...customProps, ...p, addition }) as TProps;
-    const key = options?.key?.(p) ?? `${(p as any).prop}-${(p as any).rowIndex || 0}`;
+  return (h: HyperFunc<VNode>, p: C, addition?: any) => {
+    const props = (
+      options?.props ? options.props(p) : { ...customProps, ...p, addition }
+    ) as TProps;
+    const key =
+      options?.key?.(p) ?? `${(p as any).prop}-${(p as any).rowIndex || 0}`;
     let lastEl: RenderedComponent<TProps> | null = null;
 
     return h('span', {

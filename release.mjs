@@ -21,18 +21,16 @@ if (!newVersion) {
 }
 
 function updateDependencyVersion(packageJson, type, dependencyName, version) {
-    // Update dependency version
-    if (packageJson[type] && packageJson[type][dependencyName]) {
-      packageJson[type][dependencyName] = version;
-      console.log(
-        chalk.green(
-          `Updated dependency ${dependencyName} to version ${version} in ${packageJson.name}`,
-        ),
-      );
-    }
+  // Update dependency version
+  if (packageJson[type] && packageJson[type][dependencyName]) {
+    packageJson[type][dependencyName] = version;
+    console.log(
+      chalk.green(
+        `Updated dependency ${dependencyName} to version ${version} in ${packageJson.name}`,
+      ),
+    );
+  }
 }
-
-
 
 function updatePackageJsonVersion(packageDir, version) {
   const packageJsonPath = path.join(packageDir, 'package.json');
@@ -40,9 +38,24 @@ function updatePackageJsonVersion(packageDir, version) {
   if (fs.existsSync(packageJsonPath)) {
     const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf-8'));
     packageJson.version = version;
-    updateDependencyVersion(packageJson, 'dependencies', dependencyName, version);
-    updateDependencyVersion(packageJson, 'devDependencies', dependencyName, version);
-    updateDependencyVersion(packageJson, 'peerDependencies', dependencyName, version);
+    updateDependencyVersion(
+      packageJson,
+      'dependencies',
+      dependencyName,
+      version,
+    );
+    updateDependencyVersion(
+      packageJson,
+      'devDependencies',
+      dependencyName,
+      version,
+    );
+    updateDependencyVersion(
+      packageJson,
+      'peerDependencies',
+      dependencyName,
+      version,
+    );
 
     fs.writeFileSync(
       packageJsonPath,
