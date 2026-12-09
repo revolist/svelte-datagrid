@@ -72,7 +72,8 @@ Check interfaces.d.ts `EditorBase` for more info. */
   applyOnClose?: Components.RevoGrid["applyOnClose"]
   
   /** Custom grid plugins. Can be added or removed at runtime.
-Every plugin should be inherited from BasePlugin class.
+Each plugin is either a class extending BasePlugin
+or a definition created with `definePlugin`.
 
 For more details check [Plugin guide](https://rv-grid.com/guide/plugin/) */
   plugins?: Components.RevoGrid["plugins"]
